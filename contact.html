@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact – Tree Store</title>
+  <meta name="description" content="Contact Tree Store">
+  <meta name="theme-color" content="#10b981">
+  <meta name="robots" content="index,follow">
+  <meta name="author" content="Tree Store">
+  <meta property="og:title" content="Contact – Tree Store">
+  <meta property="og:description" content="Contact Tree Store">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tree Store">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="LOGO.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Contact – Tree Store">
+  <meta name="twitter:description" content="Contact Tree Store">
+  <meta name="twitter:image" content="LOGO.jpg">
+  <link rel="icon" href="LOGO.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="LOGO.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="logo">🌲</span>
+        <span>Tree Store</span>
+      </a>
+      <div></div>
+      <div class="actions">
+        <button class="icon-btn" aria-label="Toggle theme">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="auth-wrap">
+      <div class="auth-card">
+        <h1 style="margin: 0 0 12px;">Contact us</h1>
+        <p class="auth-note" style="margin-bottom: 14px;">We typically reply within 1 business day.</p>
+        <form id="contact-form" class="auth-form" novalidate>
+          <div class="f"><label>Name</label><input type="text" id="contact-name" required></div>
+          <div class="f"><label>Email</label><input type="email" id="contact-email" required></div>
+          <div class="f"><label>Subject</label><input type="text" id="contact-subject" required></div>
+          <div class="f"><label>Message</label><textarea id="contact-message" required rows="5" placeholder="How can we help?"></textarea></div>
+          <div class="auth-error" id="contact-error"></div>
+          <button type="submit" class="primary-btn">Send message</button>
+        </form>
+        <div class="auth-note" style="margin-top: 12px; text-align: center;">Follow us</div>
+        <div class="social-links" style="display: flex; justify-content: center; gap: 8px; margin-top: 8px;">
+          <a class="icon-btn" href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/facebook/1877F2" alt="Facebook"></a>
+          <a class="icon-btn" href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram"></a>
+          <a class="icon-btn" href="https://wa.me/" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp"></a>
+          <a class="icon-btn" href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/linkedin/0A66C2" alt="LinkedIn"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="f-brand">
+        <span class="logo">🌲</span>
+        <span>Tree Store</span>
+      </a>
+      <div class="footer-actions">
+        <div class="social-links">
+          <a class="icon-btn" href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/facebook/1877F2" alt="Facebook"></a>
+          <a class="icon-btn" href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram"></a>
+          <a class="icon-btn" href="https://wa.me/" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp"></a>
+          <a class="icon-btn" href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/linkedin/0A66C2" alt="LinkedIn"></a>
+        </div>
+      </div>
+      <small>© 2025 Tree Store</small>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Message sent</div>
+  <script>
+  (function(){
+    var html = document.documentElement;
+    var themeBtn = document.querySelector('[aria-label="Toggle theme"]');
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem('theme'); } catch(e){}
+    if (savedTheme === 'dark') html.setAttribute('data-theme', 'dark');
+    else if (savedTheme === 'light') html.removeAttribute('data-theme');
+    if (themeBtn) themeBtn.addEventListener('click', function(){
+      var isDark = html.getAttribute('data-theme') === 'dark';
+      if (isDark){ html.removeAttribute('data-theme'); try{ localStorage.setItem('theme','light'); }catch(e){} }
+      else { html.setAttribute('data-theme','dark'); try{ localStorage.setItem('theme','dark'); }catch(e){} }
+    });
+
+    function $(sel, ctx){ return (ctx || document).querySelector(sel); }
+    var form = $('#contact-form');
+    var err = $('#contact-error');
+    var toast = $('#toast');
+
+    function showToast(msg){
+      if (!toast) return;
+      toast.textContent = msg || 'Message sent';
+      toast.classList.add('show');
+      setTimeout(function(){ toast.classList.remove('show'); }, 1500);
+    }
+
+    if (form) form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var nameEl = $('#contact-name');
+      var emailEl = $('#contact-email');
+      var subjEl = $('#contact-subject');
+      var msgEl = $('#contact-message');
+      var name = nameEl && nameEl.value ? nameEl.value.trim() : '';
+      var email = emailEl && emailEl.value ? emailEl.value.trim() : '';
+      var subject = subjEl && subjEl.value ? subjEl.value.trim() : '';
+      var message = msgEl && msgEl.value ? msgEl.value.trim() : '';
+      var valid = /.+@.+\..+/.test(email) && name && subject && message;
+      if (!valid){ if (err) err.textContent = 'Please fill all fields with a valid email.'; return; }
+      if (err) err.textContent = '';
+      showToast('Message sent');
+      form.reset();
+    });
+  })();
+  </script>
+</body>
+</html>

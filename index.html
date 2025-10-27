@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tree Store</title>
+  <meta name="description" content="Premium trees and plants delivered to your door.">
+  <meta name="theme-color" content="#10b981">
+  <link rel="icon" href="LOGO.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="LOGO.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="logo">🌲</span>
+        <span>Tree Store</span>
+      </a>
+      <div class="search">
+        <input type="search" placeholder="Search trees, plants, tools">
+        <button class="icon-btn" aria-label="Search">🔍</button>
+      </div>
+      <div class="actions">
+        <button class="icon-btn" aria-label="Toggle theme">🌓</button>
+        <button class="icon-btn badge" aria-label="Open cart">
+          🛒
+          <span>0</span>
+        </button>
+        <button id="signout-btn" class="ghost-btn hidden">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="auth" class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">Login</button>
+        <button class="auth-tab" data-auth-tab="signup">Sign up</button>
+      </div>
+      <div class="auth-forms">
+        <form id="login-form" class="auth-form">
+          <div class="f"><label>Email</label><input type="email" id="login-email" required></div>
+          <div class="f"><label>Password</label><input type="password" id="login-password" required></div>
+          <div class="auth-error" id="login-error"></div>
+          <button type="submit" class="primary-btn">Login</button>
+          <button type="button" class="ghost-btn block" id="guest-btn">Continue as guest</button>
+        </form>
+        <form id="signup-form" class="auth-form hidden">
+          <div class="f"><label>Name</label><input type="text" id="signup-name" required></div>
+          <div class="f"><label>Email</label><input type="email" id="signup-email" required></div>
+          <div class="f"><label>Password</label><input type="password" id="signup-password" required minlength="6"></div>
+          <div class="auth-error" id="signup-error"></div>
+          <button type="submit" class="primary-btn">Create account</button>
+        </form>
+        <p class="auth-note">By continuing, you agree to our <a href="#">Terms</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="hidden">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text fade-in">
+          <h1>Grow your perfect green space</h1>
+          <p>Premium trees and plants delivered to your door.</p>
+          <div class="hero-cta">
+            <a href="#products" class="primary-btn">Shop trees</a>
+            <a href="#categories" class="ghost-btn">Browse categories</a>
+          </div>
+        </div>
+        <div class="slider">
+          <div class="slide is-active">
+            <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=1600&auto=format&fit=crop" alt="Evergreen forest">
+          </div>
+          <div class="slide">
+            <img src="tree.jpg" alt="Apple tree in orchard">
+          </div>
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1600&auto=format&fit=crop" alt="Blooming cherry tree">
+          </div>
+          <div class="slider-controls">
+            <button class="slider-nav" aria-label="Previous">←</button>
+            <button class="slider-nav" aria-label="Next">→</button>
+          </div>
+          <div class="slider-dots">
+            <button class="active" aria-label="Slide 1"></button>
+            <button aria-label="Slide 2"></button>
+            <button aria-label="Slide 3"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories" class="controls">
+      <div class="container controls-inner">
+        <div class="chips">
+          <button class="chip active">All</button>
+          <button class="chip">Evergreen</button>
+          <button class="chip">Fruit</button>
+          <button class="chip">Flowering</button>
+          <button class="chip">Indoor</button>
+          <button class="chip">Tools</button>
+        </div>
+        <div class="sort">
+          <span>Sort</span>
+          <select aria-label="Sort products">
+            <option>Featured</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Best Rated</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="products">
+      <div class="container">
+        <div class="grid">
+          <article class="card reveal">
+            <div class="thumb">
+              <span class="badge-pill">New</span>
+              <img src="Orange .jpg" alt="Orange Tree">
+            </div>
+            <div class="card-body">
+              <div class="title">Orange Tree</div>
+              <div class="meta">
+                <div class="rating">★★★★★</div>
+                <div class="price">JD 5.00</div>
+              </div>
+              <div class="card-actions">
+                <button class="add-btn">Add to cart</button>
+                <button class="ghost-btn">Details</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="thumb">
+              <img src="Lemon .jpg" alt="Lemon tree">
+            </div>
+            <div class="card-body">
+              <div class="title">Lemon Tree</div>
+              <div class="meta">
+                <div class="rating">★★★★☆</div>
+                <div class="price">JD 5.00</div>
+              </div>
+              <div class="card-actions">
+                <button class="add-btn">Add to cart</button>
+                <button class="ghost-btn">Details</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="thumb">
+              <img src="Apple.jpg" alt="Apple tree">
+            </div>
+            <div class="card-body">
+              <div class="title">Apple Tree</div>
+              <div class="meta">
+                <div class="rating">★★★★★</div>
+                <div class="price">JD 5.00</div>
+              </div>
+              <div class="card-actions">
+                <button class="add-btn">Add to cart</button>
+                <button class="ghost-btn">Details</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="thumb">
+              <img src="Olive.jpg" alt="Olive tree">
+            </div>
+            <div class="card-body">
+              <div class="title">Olive Tree</div>
+              <div class="meta">
+                <div class="rating">★★★★☆</div>
+                <div class="price">JD 5.00</div>
+              </div>
+              <div class="card-actions">
+                <button class="add-btn">Add to cart</button>
+                <button class="ghost-btn">Details</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="thumb">
+              <img src="Palm.jpg" alt="Palm tree">
+            </div>
+            <div class="card-body">
+              <div class="title">Palm Tree</div>
+              <div class="meta">
+                <div class="rating">★★★★☆</div>
+                <div class="price">JD 5.00</div>
+              </div>
+              <div class="card-actions">
+                <button class="add-btn">Add to cart</button>
+                <button class="ghost-btn">Details</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="thumb">
+              <img src="Peach.jpg" alt="Peach tree">
+            </div>
+            <div class="card-body">
+              <div class="title">Peach Tree</div>
+              <div class="meta">
+                <div class="rating">★★★★★</div>
+                <div class="price">JD 5.00</div>
+              </div>
+              <div class="card-actions">
+                <button class="add-btn">Add to cart</button>
+                <button class="ghost-btn">Details</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="thumb">
+              <img src="Red.jpg" alt="Red tree">
+            </div>
+            <div class="card-body">
+              <div class="title">Red Tree</div>
+              <div class="meta">
+                <div class="rating">★★★★☆</div>
+                <div class="price">JD 5.00</div>
+              </div>
+              <div class="card-actions">
+                <button class="add-btn">Add to cart</button>
+                <button class="ghost-btn">Details</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="thumb">
+              <img src="Green.jpg" alt="Green tree">
+            </div>
+            <div class="card-body">
+              <div class="title">Green Tree</div>
+              <div class="meta">
+                <div class="rating">★★★★★</div>
+                <div class="price">JD 5.00</div>
+              </div>
+              <div class="card-actions">
+                <button class="add-btn">Add to cart</button>
+                <button class="ghost-btn">Details</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cart">
+    <div class="drawer-header">
+      <div>Cart</div>
+      <button class="icon-btn" aria-label="Close cart">✖</button>
+    </div>
+    <div class="cart-items">
+      <p class="meta">Your cart is empty</p>
+    </div>
+    <div class="drawer-footer">
+    <div class="totals">
+      <div class="row"><span>Subtotal</span><span>$0.00</span></div>
+      <div class="row grand"><span>Total</span><span>$0.00</span></div>
+    </div>
+    <div class="auth-form" id="payment-form">
+      <div class="f">
+        <label>Payment method</label>
+        <select id="pay-method">
+          <option value="orange">Orange Money</option>
+          <option value="whatsapp">WhatsApp</option>
+          <option value="cod">Cash on Delivery</option>
+        </select>
+      </div>
+      <div class="f" id="orange-phone-wrap">
+        <label>Orange Money phone</label>
+        <input type="tel" id="orange-phone" placeholder="e.g. 07XXXXXXXX">
+      </div>
+      <div class="f" id="whatsapp-wrap" style="display:none">
+        <label>Pay via WhatsApp</label>
+        <button class="primary-btn block" id="whatsapp-btn">Open WhatsApp</button>
+      </div>
+    </div>
+    <button class="primary-btn block" id="pay-btn">Pay Now</button>
+  </div>
+  </aside>
+
+  <footer class="site-footer hidden">
+    <div class="container footer-inner">
+      <a href="#" class="f-brand">
+        <span class="logo">🌲</span>
+        <span>Tree Store</span>
+      </a>
+      <div class="footer-actions">
+        <a href="contact.html">Contact</a>
+        <div class="social-links">
+          <a class="icon-btn" href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/facebook/1877F2" alt="Facebook"></a>
+          <a class="icon-btn" href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram"></a>
+          <a class="icon-btn" href="https://wa.me/" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp"></a>
+          <a class="icon-btn" href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/linkedin/0A66C2" alt="LinkedIn"></a>
+        </div>
+      </div>
+      <small>© 2025 Tree Store</small>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Added to cart</div>
+<script>
+(function() {
+  function $(sel, ctx){ return (ctx || document).querySelector(sel); }
+  function $all(sel, ctx){ return (ctx || document).querySelectorAll(sel); }
+  function toArray(list){ return Array.prototype.slice.call(list || []); }
+
+  var matches = Element.prototype.matches || Element.prototype.msMatchesSelector || Element.prototype.webkitMatchesSelector;
+  function closest(el, selector){
+    while (el && el.nodeType === 1) {
+      if (matches && matches.call(el, selector)) return el;
+      el = el.parentElement || el.parentNode;
+    }
+    return null;
+  }
+
+  var authSection = document.getElementById('auth');
+  var mainEl = document.querySelector('main');
+  var footerEl = document.querySelector('footer.site-footer');
+  var signoutBtn = document.getElementById('signout-btn');
+  var loginForm = document.getElementById('login-form');
+  var signupForm = document.getElementById('signup-form');
+  var loginError = document.getElementById('login-error');
+  var signupError = document.getElementById('signup-error');
+  var guestBtn = document.getElementById('guest-btn');
+  var authTabs = toArray(document.querySelectorAll('.auth-tab'));
+
+  function showAuth(){ if (authSection) authSection.classList.remove('hidden'); if (mainEl) mainEl.classList.add('hidden'); if (footerEl) footerEl.classList.add('hidden'); if (signoutBtn) signoutBtn.classList.add('hidden'); }
+  function showMain(){ if (authSection) authSection.classList.add('hidden'); if (mainEl) mainEl.classList.remove('hidden'); if (footerEl) footerEl.classList.remove('hidden'); if (signoutBtn) signoutBtn.classList.remove('hidden'); }
+  function setAuth(user){ try { localStorage.setItem('authUser', JSON.stringify(user)); } catch(e){} showMain(); }
+  function clearAuth(){ try { localStorage.removeItem('authUser'); } catch(e){} showAuth(); cart = []; renderCart(); closeCart(); }
+  function isValidEmail(e){ return /.+@.+\..+/.test(e); }
+
+  for (var i=0;i<authTabs.length;i++){
+    authTabs[i].addEventListener('click', function(){
+      for (var j=0;j<authTabs.length;j++){ authTabs[j].classList.remove('active'); }
+      this.classList.add('active');
+      var tab = this.getAttribute('data-auth-tab');
+      if (tab === 'signup'){ if (signupForm) signupForm.classList.remove('hidden'); if (loginForm) loginForm.classList.add('hidden'); }
+      else { if (loginForm) loginForm.classList.remove('hidden'); if (signupForm) signupForm.classList.add('hidden'); }
+    });
+  }
+
+  if (loginForm) loginForm.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var emailEl = document.getElementById('login-email');
+    var passEl = document.getElementById('login-password');
+    var email = emailEl && emailEl.value ? emailEl.value.trim() : '';
+    var pass = passEl && passEl.value ? passEl.value : '';
+    if (!isValidEmail(email) || !pass){ if (loginError) loginError.textContent = 'Enter a valid email and password.'; return; }
+    if (loginError) loginError.textContent = '';
+    setAuth({type:'user', email: email});
+    showToast('Welcome back');
+  });
+
+  if (signupForm) signupForm.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var nameEl = document.getElementById('signup-name');
+    var emailEl2 = document.getElementById('signup-email');
+    var passEl2 = document.getElementById('signup-password');
+    var name = nameEl && nameEl.value ? nameEl.value.trim() : '';
+    var email2 = emailEl2 && emailEl2.value ? emailEl2.value.trim() : '';
+    var pass2 = passEl2 && passEl2.value ? passEl2.value : '';
+    if (!name || !isValidEmail(email2) || pass2.length < 6){ if (signupError) signupError.textContent = 'Enter name, valid email, and 6+ char password.'; return; }
+    if (signupError) signupError.textContent = '';
+    setAuth({type:'user', name: name, email: email2});
+    showToast('Account created');
+  });
+
+  if (guestBtn) guestBtn.addEventListener('click', function(){
+    setAuth({type:'guest'});
+    showToast('Continuing as guest');
+  });
+
+  if (signoutBtn) signoutBtn.addEventListener('click', function(){
+    clearAuth();
+    showToast('Signed out');
+  });
+
+  var savedUser = null; try { savedUser = JSON.parse(localStorage.getItem('authUser') || 'null'); } catch(e){}
+  if (savedUser) showMain(); else showAuth();
+
+  // Theme toggle
+  var html = document.documentElement;
+  var themeBtn = document.querySelector('[aria-label="Toggle theme"]');
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem('theme'); } catch(e){}
+  if (savedTheme === 'dark') html.setAttribute('data-theme', 'dark');
+  else if (savedTheme === 'light') html.removeAttribute('data-theme');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function(){
+      var isDark = html.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        html.removeAttribute('data-theme');
+        try { localStorage.setItem('theme', 'light'); } catch(e){}
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('theme', 'dark'); } catch(e){}
+      }
+    });
+  }
+
+  // Slider
+  var slider = document.querySelector('.slider');
+  if (slider) {
+    var slides = toArray(slider.querySelectorAll('.slide'));
+    var dots = toArray(slider.querySelectorAll('.slider-dots button'));
+    var navs = toArray(slider.querySelectorAll('.slider-nav'));
+    var idx = 0;
+    function setActive(i){
+      idx = (i + slides.length) % slides.length;
+      for (var j=0;j<slides.length;j++){
+        if (j === idx) slides[j].classList.add('is-active'); else slides[j].classList.remove('is-active');
+      }
+      for (var k=0;k<dots.length;k++){
+        if (k === idx) dots[k].classList.add('active'); else dots[k].classList.remove('active');
+      }
+    }
+    if (navs[0]) navs[0].addEventListener('click', function(){ setActive(idx - 1); });
+    if (navs[1]) navs[1].addEventListener('click', function(){ setActive(idx + 1); });
+    for (var d=0; d<dots.length; d++){
+      (function(j){ dots[j].addEventListener('click', function(){ setActive(j); }); })(d);
+    }
+    var auto = setInterval(function(){ setActive(idx + 1); }, 5000);
+    slider.addEventListener('mouseenter', function(){ clearInterval(auto); });
+    slider.addEventListener('mouseleave', function(){ auto = setInterval(function(){ setActive(idx + 1); }, 5000); });
+    setActive(0);
+  }
+
+  // Cart
+  var overlay = $('#overlay');
+  var drawer = $('#cart');
+  var openCartBtn = document.querySelector('.badge');
+  var closeCartBtn = document.querySelector('#cart .icon-btn[aria-label="Close cart"]');
+  var itemsContainer = document.querySelector('.cart-items');
+  var subtotalEl = document.querySelector('.totals .row span:last-child');
+  var totalEl = document.querySelector('.totals .grand span:last-child');
+  var toast = document.querySelector('#toast');
+  var badgeCount = document.querySelector('.badge span');
+
+  var cart = [];
+  function format(n){ return '$' + n.toFixed(2); }
+
+  function updateBadge(){
+    var count = 0; for (var i=0;i<cart.length;i++) count += cart[i].qty;
+    if (badgeCount) {
+      badgeCount.textContent = count;
+      if (badgeCount.classList) {
+        badgeCount.classList.remove('bump');
+        void badgeCount.offsetWidth;
+        badgeCount.classList.add('bump');
+      }
+    }
+  }
+
+  function renderCart(){
+    if (!itemsContainer) return;
+    if (!cart.length) {
+      itemsContainer.innerHTML = '<p class="meta">Your cart is empty</p>';
+    } else {
+      var htmlStr = '';
+      for (var i=0;i<cart.length;i++){
+        var it = cart[i];
+        htmlStr += '<div class="cart-row" data-id="' + it.id + '">' +
+                   '<div class="cart-thumb"><img src="' + it.img + '" alt="' + it.name + '"></div>' +
+                   '<div class="cart-info">' +
+                     '<div class="cart-name">' + it.name + '</div>' +
+                     '<div class="cart-price">' + format(it.price) + '</div>' +
+                     '<div class="qty">' +
+                       '<button data-action="dec" aria-label="Decrease">−</button>' +
+                       '<span>' + it.qty + '</span>' +
+                       '<button data-action="inc" aria-label="Increase">+</button>' +
+                     '</div>' +
+                   '</div>' +
+                   '<button class="remove" data-action="rm" aria-label="Remove">Remove</button>' +
+                 '</div>';
+      }
+      itemsContainer.innerHTML = htmlStr;
+    }
+    var sum = 0; for (var i2=0;i2<cart.length;i2++){ sum += cart[i2].price * cart[i2].qty; }
+    if (subtotalEl) subtotalEl.textContent = format(sum);
+    if (totalEl) totalEl.textContent = format(sum);
+    updateBadge();
+  }
+
+  function openCart(){ if (overlay) overlay.classList.add('show'); if (drawer) drawer.classList.add('open'); }
+  function closeCart(){ if (overlay) overlay.classList.remove('show'); if (drawer) drawer.classList.remove('open'); }
+  if (openCartBtn) openCartBtn.addEventListener('click', openCart);
+  if (overlay) overlay.addEventListener('click', closeCart);
+  if (closeCartBtn) closeCartBtn.addEventListener('click', closeCart);
+
+  if (itemsContainer) {
+    itemsContainer.addEventListener('click', function(e){
+      var btn = e.target && (e.target.tagName === 'BUTTON' ? e.target : closest(e.target, 'button'));
+      if (!btn) return;
+      var row = closest(btn, '.cart-row');
+      if (!row) return;
+      var id = row.getAttribute('data-id');
+      var action = btn.getAttribute('data-action');
+      var idx = -1; for (var i=0;i<cart.length;i++){ if (cart[i].id === id) { idx = i; break; } }
+      if (idx === -1) return;
+      if (action === 'inc') cart[idx].qty += 1;
+      if (action === 'dec') cart[idx].qty = Math.max(0, cart[idx].qty - 1);
+      if (action === 'rm' || cart[idx].qty === 0) cart.splice(idx, 1);
+      renderCart();
+    });
+  }
+
+  function showToast(msg){
+    if (!toast) return;
+    toast.textContent = msg || 'Added to cart';
+    toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); }, 1500);
+  }
+
+  // Add to cart buttons
+  var addBtns = toArray(document.querySelectorAll('.add-btn'));
+  for (var i=0; i<addBtns.length;i++){
+    addBtns[i].addEventListener('click', function(ev){
+      var card = closest(ev.currentTarget, '.card');
+      if (!card) return;
+      var titleEl = card.querySelector('.title');
+      var priceEl = card.querySelector('.price');
+      var imgEl = card.querySelector('.thumb img');
+      var name = titleEl ? titleEl.textContent.replace(/\s+/g,' ').trim() : 'Item';
+      var priceText = priceEl ? priceEl.textContent : '$0.00';
+      var price = parseFloat(priceText.replace(/[^0-9.]/g, '')) || 0;
+      var img = imgEl ? imgEl.src : '';
+      var id = name + '|' + img;
+      var found = false; for (var j=0;j<cart.length;j++){ if (cart[j].id === id) { cart[j].qty += 1; found = true; break; } }
+      if (!found) cart.push({id:id, name:name, price:price, qty:1, img:img});
+      renderCart();
+      showToast('Added to cart');
+    });
+  }
+
+  // Details buttons (placeholder)
+  var detailBtns = toArray(document.querySelectorAll('.card .ghost-btn'));
+  for (var i=0;i<detailBtns.length;i++){
+    detailBtns[i].addEventListener('click', function(ev){
+      var card = closest(ev.currentTarget, '.card');
+      var nameEl = card && card.querySelector('.title');
+      var name = nameEl ? nameEl.textContent.replace(/\s+/g,' ').trim() : null;
+      alert(name ? (name + ' details are coming soon.') : 'Details are coming soon.');
+    });
+  }
+
+  // Payment (Orange Money / WhatsApp / Cash on Delivery)
+  var payMethod = document.getElementById('pay-method');
+  var orangeWrap = document.getElementById('orange-phone-wrap');
+  var orangePhone = document.getElementById('orange-phone');
+  var payBtn = document.getElementById('pay-btn');
+  var whatsappWrap = document.getElementById('whatsapp-wrap');
+  var whatsappBtn = document.getElementById('whatsapp-btn');
+
+  function togglePayFields(){
+    var method = payMethod ? payMethod.value : 'orange';
+    if (orangeWrap) orangeWrap.style.display = (method === 'orange') ? '' : 'none';
+    if (whatsappWrap) whatsappWrap.style.display = (method === 'whatsapp') ? '' : 'none';
+    if (payBtn) payBtn.style.display = (method === 'whatsapp') ? 'none' : '';
+  }
+  if (payMethod) payMethod.addEventListener('change', togglePayFields);
+  togglePayFields();
+
+  function cartTotal(){ var s=0; for (var i=0;i<cart.length;i++){ s += cart[i].price * cart[i].qty; } return s; }
+  function clearCartAndClose(){ cart = []; renderCart(); closeCart(); }
+
+  if (whatsappBtn) {
+    whatsappBtn.addEventListener('click', function(){
+      if (!cart.length) { showToast('Cart is empty'); return; }
+      var lines = ['Hello Tree Store, I would like to place an order:'];
+      for (var i=0;i<cart.length;i++){
+        var it = cart[i];
+        lines.push('• ' + it.name + ' x ' + it.qty + ' — ' + format(it.price) + ' each');
+      }
+      lines.push('Total: ' + format(cartTotal()));
+      var msg = lines.join('\n');
+      var url = 'https://wa.me/?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank');
+      showToast('Opening WhatsApp...');
+    });
+  }
+
+  if (payBtn) {
+    payBtn.addEventListener('click', function(){
+      if (!cart.length) { showToast('Cart is empty'); return; }
+      var method = payMethod ? payMethod.value : 'orange';
+      if (method === 'orange'){
+        var phone = orangePhone && orangePhone.value ? orangePhone.value.replace(/\s+/g,'') : '';
+        var ok = /^\+?[0-9]{8,15}$/.test(phone);
+        if (!ok){ showToast('Enter valid Orange Money phone'); return; }
+        showToast('Processing Orange Money...');
+        setTimeout(function(){ showToast('Payment successful'); clearCartAndClose(); }, 1200);
+      } else {
+        showToast('Order placed. Pay on delivery');
+        clearCartAndClose();
+      }
+    });
+  }
+
+  // Search filter
+  var searchInput = document.querySelector('.search input');
+  var searchBtn = document.querySelector('.search .icon-btn');
+  var cards = toArray(document.querySelectorAll('.grid .card'));
+  var gridEl = document.querySelector('.grid');
+  var chipsWrap = document.querySelector('.chips');
+  var sortSelect = document.querySelector('.sort select');
+  var selectedCategory = 'All';
+
+  function titleOf(card){ var tEl = card.querySelector('.title'); return (tEl ? tEl.textContent : '').trim(); }
+  function priceOf(card){ var pEl = card.querySelector('.price'); var txt = pEl ? pEl.textContent : '$0.00'; return parseFloat((txt || '').replace(/[^0-9.]/g,'')) || 0; }
+  function ratingOf(card){ var rEl = card.querySelector('.rating'); var txt = rEl ? rEl.textContent : ''; var stars = (txt.match(/★/g) || []).length; return stars; }
+  function featuredOf(card){ return !!card.querySelector('.badge-pill'); }
+  function deriveCategory(name){
+    var n = (name || '').toLowerCase();
+    if (/glove|soil|tool|kit/.test(n)) return 'tools';
+    if (/mango|lemon|olive/.test(n)) return 'fruit';
+    if (/sakura|cherry|rose|orchid/.test(n)) return 'flowering';
+    if (/pine|spruce|juniper/.test(n)) return 'evergreen';
+    if (/snake|fiddle|palm|fig/.test(n)) return 'indoor';
+    return 'other';
+  }
+
+  function applyFilterAndSort(){
+    if (!gridEl) return;
+    var q = (searchInput && searchInput.value ? searchInput.value : '').toLowerCase();
+    var sortText = sortSelect ? (sortSelect.value || sortSelect.options[sortSelect.selectedIndex].textContent) : 'Featured';
+
+    var visible = [];
+    for (var i=0;i<cards.length;i++){
+      var name = titleOf(cards[i]);
+      var matchesSearch = name.toLowerCase().indexOf(q) !== -1;
+      var cat = deriveCategory(name);
+      var matchesCat = (selectedCategory === 'All') || (selectedCategory.toLowerCase() === cat);
+      var show = matchesSearch && matchesCat;
+      cards[i].style.display = show ? '' : 'none';
+      if (show) visible.push(cards[i]);
+    }
+
+    // Sort visible cards and re-append
+    visible.sort(function(a,b){
+      if (/Low to High/i.test(sortText)) return priceOf(a) - priceOf(b);
+      if (/High to Low/i.test(sortText)) return priceOf(b) - priceOf(a);
+      if (/Best Rated/i.test(sortText)) return ratingOf(b) - ratingOf(a);
+      // Featured: items with badge first, then by rating desc
+      var fa = featuredOf(a) ? 1 : 0; var fb = featuredOf(b) ? 1 : 0;
+      if (fb - fa !== 0) return fb - fa;
+      return ratingOf(b) - ratingOf(a);
+    });
+    for (var j=0;j<visible.length;j++){ gridEl.appendChild(visible[j]); }
+  }
+
+  if (searchInput) searchInput.addEventListener('input', applyFilterAndSort);
+  if (searchBtn) searchBtn.addEventListener('click', applyFilterAndSort);
+  if (chipsWrap) chipsWrap.addEventListener('click', function(e){
+    var btn = e.target && (e.target.classList && e.target.classList.contains('chip') ? e.target : closest(e.target, '.chip'));
+    if (!btn) return;
+    selectedCategory = btn.textContent.trim();
+    var all = toArray(document.querySelectorAll('.chips .chip'));
+    for (var i=0;i<all.length;i++){ all[i].classList.remove('active'); }
+    btn.classList.add('active');
+    applyFilterAndSort();
+  });
+  if (sortSelect) sortSelect.addEventListener('change', applyFilterAndSort);
+
+  // Initial render
+  applyFilterAndSort();
+  renderCart();
+})();
+</script>
+</body>
+</html>
